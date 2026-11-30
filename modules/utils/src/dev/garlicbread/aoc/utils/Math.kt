@@ -14,10 +14,10 @@ fun lcm(a: Long, b: Long): Long = a * (b / gcd(a, b))
 
 fun lcm(numbers: List<Long>): Long {
     var result = numbers.first()
-    (1 until numbers.size).map {
+    (1 until numbers.size).forEach {
         result = lcm(result, numbers[it])
     }
-    return result.toLong()
+    return result
 }
 
 fun median(list: List<Int>) = list.sorted().let {

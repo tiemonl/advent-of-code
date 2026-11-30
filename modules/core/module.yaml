@@ -4,7 +4,6 @@ product:
 
 dependencies:
   - $libs.kotlin.gradle.plugin: exported
-  - $libs.kotlin.stdlib: exported
   - $kotlin.reflect
   - $libs.okio
 test-dependencies:
@@ -12,8 +11,3 @@ test-dependencies:
 
 apply:
   - ../../templates/testing.module-template.yaml
-
-settings:
-  kotlin:
-    languageVersion: 2.2
-    serialization: enabled
