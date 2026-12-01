@@ -23,6 +23,25 @@ interface InputProvider {
     fun provideStringListInput(): List<String>
 
     /**
+     * Returns each line as a list of individual characters represented as strings.
+     *
+     * ### Example
+     * **Input:**
+     * ```
+     * abc
+     * def
+     * ```
+     *
+     * **Output:**
+     * ```
+     * [["a", "b", "c"], ["d", "e", "f"]]
+     * ```
+     *
+     * @return A nested list of single-character strings, one inner list per line.
+     */
+    fun provideNestedStringListInput(): List<List<String>>
+
+    /**
      * Returns the entire input as a single trimmed string.
      *
      * ### Example

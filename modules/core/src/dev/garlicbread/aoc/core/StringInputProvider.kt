@@ -5,6 +5,10 @@ class StringInputProvider(private val input: String, private val delimiter: Stri
         return input.split(delimiter)
     }
 
+    override fun provideNestedStringListInput(): List<List<String>> {
+        return input.split(delimiter).map { line -> line.map(Char::toString) }
+    }
+
     override fun provideStringInput(): String {
         return input.trim()
     }

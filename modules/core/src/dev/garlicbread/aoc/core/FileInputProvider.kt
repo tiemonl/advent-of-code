@@ -18,6 +18,13 @@ class FileInputProvider(
                 .dropLastWhile { it.isBlank() }
         }
 
+    override fun provideNestedStringListInput(): List<List<String>> =
+        safeRead {
+            readUtf8().lineSequence()
+                .map { line -> line.map(Char::toString) }
+                .toList()
+        }
+
     override fun provideStringInput(): String =
         readFile { readUtf8() }.trim()
 

@@ -74,6 +74,30 @@ class FileInputProviderTest {
     }
 
     @Nested
+    @DisplayName("Nested String List Input")
+    inner class ProvideNestedStringListInput {
+
+        @Test
+        fun `splits each line into individual strings`() = withProvider(
+            lines = listOf(
+                "abc",
+                "abc",
+                "def"
+            )
+        ) { provider ->
+            val result = provider.provideNestedStringListInput()
+
+            assertThat(result).isEqualTo(
+                listOf(
+                    listOf("a", "b", "c"),
+                    listOf("a", "b", "c"),
+                    listOf("d", "e", "f")
+                )
+            )
+        }
+    }
+
+    @Nested
     @DisplayName("String Input")
     inner class ProvideStringInput {
 
