@@ -1,0 +1,11 @@
+product:
+  type: jvm/app
+  platforms: [jvm]
+
+apply:
+  - ../../templates/testing.module-template.yaml
+
+dependencies:
+  - ../../modules/core
+  - ../../modules/models
+  - ../../modules/utils
