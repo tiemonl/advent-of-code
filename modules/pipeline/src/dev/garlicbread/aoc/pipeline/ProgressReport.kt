@@ -12,7 +12,8 @@ import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
 private val YEAR_PROBLEMS = mapOf(
-    2025 to 12,   // 2025 has 12 problems (24 parts)
+    2025 to 12,
+    2026 to 12,
 )
 private const val DEFAULT_DAYS_PER_YEAR = 25
 
