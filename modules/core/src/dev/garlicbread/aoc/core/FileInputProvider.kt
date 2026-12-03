@@ -3,6 +3,7 @@ package dev.garlicbread.aoc.core
 import okio.FileSystem
 import okio.Path
 import okio.Path.Companion.toPath
+import kotlin.text.isBlank
 
 class FileInputProvider(
     private val metadata: ProblemMetadata,
@@ -21,8 +22,9 @@ class FileInputProvider(
     override fun provideNestedStringListInput(): List<List<String>> =
         safeRead {
             readUtf8().lineSequence()
-                .map { line -> line.map(Char::toString) }
                 .toList()
+                .dropLastWhile { it.isBlank() }
+                .map { line -> line.takeIf { it.isNotBlank() }?.map(Char::toString).orEmpty() }
         }
 
     override fun provideStringInput(): String =
