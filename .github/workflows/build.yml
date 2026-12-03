@@ -16,6 +16,7 @@ jobs:
         with:
           token: ${{ secrets.GH_PAT }}
           submodules: recursive
+          fetch-depth: 0
 
       - name: Set up JDK 21
         uses: actions/setup-java@v5
@@ -51,10 +52,25 @@ jobs:
           files: '**/build/reports/*/jvm/TEST-junit-jupiter.xml'
           check_name: "Kotlin Tests"
 
+      - name: Detect year changes
+        id: year_changes
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ "$BEFORE" =~ ^0+$ ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          elif git diff --quiet "$BEFORE" "$GITHUB_SHA" -- years/; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Update README progress
+        if: steps.year_changes.outputs.changed == 'true'
         run: ./kotlin run -m pipeline --main-class dev.garlicbread.aoc.pipeline.ProgressReportKt
 
       - name: Commit README updates
+        if: steps.year_changes.outputs.changed == 'true'
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: 'Update README.md star progress. [skip-ci]'
