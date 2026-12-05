@@ -1,0 +1,51 @@
+package dev.garlicbread.aoc.y2026
+
+import com.google.common.truth.Truth.assertThat
+import dev.garlicbread.aoc.core.fileInputProvider
+import org.junit.jupiter.api.DisplayName
+import org.junit.jupiter.api.Nested
+import org.junit.jupiter.api.Test
+
+@DisplayName("2026 Day 4")
+internal class Problem04Test {
+
+    @Nested
+    @DisplayName("Part 1")
+    inner class Part1 {
+        @Test
+        @DisplayName("Example Input 1")
+        fun `Matches example 1`() {
+            val problem = Problem04(fileInputProvider<Problem04>("_1"))
+            val answer = problem.solvePartOne()
+            assertThat(answer).isEqualTo(16)
+        }
+
+        @Test
+        @DisplayName("Actual Input")
+        fun `Matches actual`() {
+            val problem = Problem04(fileInputProvider<Problem04>())
+            val answer = problem.solvePartOne()
+            assertThat(answer).isEqualTo(8117)
+        }
+    }
+
+    @Nested
+    @DisplayName("Part 2")
+    inner class Part2 {
+        @Test
+        @DisplayName("Example Input 2")
+        fun `Matches example 2`() {
+            val problem = Problem04(fileInputProvider<Problem04>("_2"))
+            val answer = problem.solvePartTwo()
+            assertThat(answer).isEqualTo(16)
+        }
+
+        @Test
+        @DisplayName("Actual Input")
+        fun `Matches actual`() {
+            val problem = Problem04(fileInputProvider<Problem04>())
+            val answer = problem.solvePartTwo()
+            assertThat(answer).isEqualTo(1898)
+        }
+    }
+}
